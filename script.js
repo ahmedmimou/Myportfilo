@@ -71,8 +71,9 @@ document.querySelectorAll(".work img").forEach((img) => {
     const work = img.closest(".work");
     if (work) work.classList.add("no-img");
   };
+  // Only react to a real load error. Checking img.complete here wrongly
+  // flags lazy-loaded images that have not started loading yet.
   img.addEventListener("error", markMissing);
-  if (img.complete && img.naturalWidth === 0) markMissing();
 });
 
 // Design gallery: filters
